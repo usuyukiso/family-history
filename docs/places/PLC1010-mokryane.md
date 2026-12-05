@@ -99,3 +99,4 @@ sources: [B1011, A1178, A1152, A1154, A1153, A1155, B1008]
 - [A1155]
 - [B1008]
 - [карточка деревни на сайте Familio](https://familio.org/settlements/2ae0f880-7a9c-4495-9e60-8550e623647d)
+- [M1001]

@@ -76,3 +76,4 @@ sources: [W1007, B1011, A1180, A1049, A1065]
 - [A1049]
 - [A1065]
 - [карточка деревни на сайте Familio](https://familio.org/settlements/6ef91fba-e11f-40df-bab4-7e929f1dfd89)
+- [M1001]

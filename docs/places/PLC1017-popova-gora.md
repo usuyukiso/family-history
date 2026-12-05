@@ -113,3 +113,4 @@ sources: [A1298, A1277, W1007, B1011, A1160, A1161, A1162, A1186, A1163, A1164, 
 - [B1010]
 - [A1195]
 - [карточка деревни на сайте Familio](https://familio.org/settlements/89edffd6-d7fb-4a83-a4e4-dd3e4d4d8211)
+- [M1001]
