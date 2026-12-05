@@ -26,7 +26,10 @@ from mkdocs.structure.pages import Page
 
 _places = {}  # название места -> число жителей
 _surnames = {}  # фамилия -> число персон
-_groups = {}  # группа источников или губерния -> (число страниц, подсказка)
+# группа источников, губерния или подгруппа мест -> [(число страниц, подсказка), …]
+# в порядке меню: одноимённые подгруппы («Помещичьи» в разных губерниях) получают
+# свои числа по очереди (меню выводится на каждой странице целиком).
+_groups = {}
 _persons = 0  # персоны в древе (раздел «Персоны»)
 
 
@@ -83,8 +86,21 @@ def on_nav(nav, config, files):
             hint = "мест" if item.title == "Места" else None
             for group in item.children:
                 if isinstance(group, Section):
-                    _groups[group.title] = (sum(1 for c in group.children if isinstance(c, Page)), hint)
+                    _register(group, hint)
     return nav
+
+
+def _register(section, hint):
+    """Число страниц в разделе вместе с подразделами (у губернии — подменю
+    «Помещичьи», «Дворцовые / государственные»); подразделы получают свой счётчик."""
+    n = 0
+    for c in section.children:
+        if isinstance(c, Page):
+            n += 1
+        elif isinstance(c, Section):
+            n += _register(c, hint)
+    _groups.setdefault(section.title, []).append((n, hint))
+    return n
 
 
 def _badge(n, title=None):
@@ -100,7 +116,17 @@ def _insert(output, name, badge, tag=None):
         + re.escape(html.escape(name, quote=False))
         + r"\s*</span>)"
     )
-    return pat.sub(lambda m: m.group(1) + badge, output)
+    if isinstance(badge, str):
+        return pat.sub(lambda m: m.group(1) + badge, output)
+    # список значков — по одному на каждое вхождение по порядку; лишние вхождения — последний
+    it = iter(badge)
+    last = [badge[-1]]
+
+    def repl(m):
+        last[0] = next(it, last[0])
+        return m.group(1) + last[0]
+
+    return pat.sub(repl, output)
 
 
 def on_post_page(output, page, config):
@@ -112,6 +138,6 @@ def on_post_page(output, page, config):
         output = _insert(output, name, _badge(n, "персон"))
     # Группы — только заголовки разделов меню (<label>), не ссылки оглавления:
     # там бывают одноимённые заголовки, например «Псковская губерния» на странице «Места».
-    for name, (n, hint) in _groups.items():
-        output = _insert(output, name, _badge(n, hint), tag="label")
+    for name, counts in _groups.items():
+        output = _insert(output, name, [_badge(n, hint) for n, hint in counts], tag="label")
     return output

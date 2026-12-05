@@ -242,32 +242,35 @@ nav:
       - Приморская область:
           - Шевелёвка: places/PLC1000-shevelevka.md
       - Псковская губерния:
-          - Алексеево-Зуево: places/PLC1007-alekseevo-zuevo.md
-          - Боровово: places/PLC1023-borovovo.md
-          - Быхново: places/PLC1026-bykhnovo.md
-          - Ванютино: places/PLC1018-vanyutino.md
-          - Гаркухино: places/PLC1027-garkukhino.md
-          - Горелик: places/PLC1015-gorelik.md
-          - Горончары → см. Порухово: places/PLC1011-porukhovo.md
-          - Захарино: places/PLC1003-zakharino.md
-          - Зубово: places/PLC1008-zubovo.md
-          - Костково: places/PLC1013-kostkovo.md
-          - Кочаново: places/PLC1024-kochanovo.md
-          - Красихино: places/PLC1012-krasikhino.md
+          - Дворцовые / государственные:
+              - Алексеево-Зуево: places/PLC1007-alekseevo-zuevo.md
+              - Боровово: places/PLC1023-borovovo.md
+              - Ванютино: places/PLC1018-vanyutino.md
+              - Горелик: places/PLC1015-gorelik.md
+              - Горончары → см. Порухово: places/PLC1011-porukhovo.md
+              - Захарино: places/PLC1003-zakharino.md
+              - Костково: places/PLC1013-kostkovo.md
+              - Красихино: places/PLC1012-krasikhino.md
+              - Маковицы: places/PLC1002-makovitsy.md
+              - Пашки (Колтырево): places/PLC1016-pashki-koltyrevo.md
+              - Печохново: places/PLC1014-pechokhnovo.md
+              - Попова Гора: places/PLC1017-popova-gora.md
+              - Порухово (Горончары): places/PLC1011-porukhovo.md
+              - Пухово: places/PLC1021-pukhovo.md
+              - Саблево (Шевели): places/PLC1022-sablevo-sheveli.md
+          - Помещичьи:
+              - Быхново: places/PLC1026-bykhnovo.md
+              - Гаркухино: places/PLC1027-garkukhino.md
+              - Зубово: places/PLC1008-zubovo.md
+              - Кочаново: places/PLC1024-kochanovo.md
+              - Мокряне: places/PLC1010-mokryane.md
+              - Мышино: places/PLC1009-myshino.md
           - Лескушкино: places/PLC1019-leskushkino.md
-          - Маковицы: places/PLC1002-makovitsy.md
-          - Мокряне: places/PLC1010-mokryane.md
-          - Мышино: places/PLC1009-myshino.md
-          - Пашки (Колтырево): places/PLC1016-pashki-koltyrevo.md
-          - Печохново: places/PLC1014-pechokhnovo.md
-          - Попова Гора: places/PLC1017-popova-gora.md
-          - Порухово (Горончары): places/PLC1011-porukhovo.md
-          - Пухово: places/PLC1021-pukhovo.md
-          - Саблево (Шевели): places/PLC1022-sablevo-sheveli.md
       - Смоленская губерния:
           - Дрогачево: places/PLC1025-drogachevo.md
       - Тверская губерния:
-          - Глазки: places/PLC1001-glazki.md
+          - Помещичьи:
+              - Глазки: places/PLC1001-glazki.md
       - Харьковская губерния:
           - Винники: places/PLC1004-vinnikov.md
       - Черниговская губерния:
@@ -588,6 +591,7 @@ nav:
           - sources/archives/A1037-gakk-r876-davydov-fond.md
           - sources/archives/A1268-nelidovo-arkhiv-otvet-2026-dyatlovo.md
       - Книги:
+          - sources/books/B1016-dozornye-knigi-voronich-1613.md
           - sources/books/B1005-spiski-naselennykh-mest-tverskaya-1862.md
           - sources/books/B1013-spiski-naselennykh-mest-chernigovskaya-1866.md
           - sources/books/B1014-spiski-naselennykh-mest-smolenskaya-1868.md
