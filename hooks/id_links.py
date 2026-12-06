@@ -9,8 +9,11 @@
   [A1000][A1006]     -> те же ссылки через пробел: «A1000 A1006»
   [P1000]            -> [Евдокия Лапина](P1000-….md)  (для персон, мест PLC и фамилий SUR — имя)
   [текст](P1000)     -> [текст](P1000-….md)
-  «- [A1000]» в разделе «## Источники» -> «- A1000 — название» (на телефоне нет
+  «- [A1000]» в разделе «## Источники» -> «- 1709 — A1000 — название» (на телефоне нет
   всплывающей подсказки, поэтому название пишется рядом обычным текстом)
+  В разделе «## Источники» (кроме страниц источников) каждая строка начинается
+  с года документа (из начала его названия), строки идут от ранних к поздним;
+  строки без года (сайты без даты, заметки) — в конце, в прежнем порядке.
 
 Неизвестный ID даёт предупреждение; `mkdocs build --strict` на нём падает.
 """
@@ -30,8 +33,11 @@ ADJACENT = re.compile(rf"(\[(?:{PREFIXES})\d{{4}}\])(?=\[(?:{PREFIXES})\d{{4}}\]
 TARGET = re.compile(rf"\]\(((?:{PREFIXES})\d{{4}})\)")
 FENCE = re.compile(r"^(```|~~~)")
 SOURCE_ITEM = re.compile(rf"^- \[((?:{PREFIXES})\d{{4}})\]\s*$")
+ID_ANY = re.compile(rf"\[((?:{PREFIXES})\d{{4}})\]")
+YEAR_LEAD = re.compile(r"^(\d{4}(?:\s*[–/-]\s*\d{2,4})?(?:-е)?)\s+")
 
 _pages = {}  # ID -> (src_uri, подпись, всплывающая подсказка)
+_years = {}  # ID -> (год для подписи, первый год, последний год)
 
 
 def _front_matter(text):
@@ -45,6 +51,7 @@ def _front_matter(text):
 
 def on_files(files, config):
     _pages.clear()
+    _years.clear()
     for f in files.documentation_pages():
         m = FILE_ID.match(posixpath.basename(f.src_uri))
         if not m:
@@ -56,7 +63,73 @@ def on_files(files, config):
         title = str(meta.get("title") or meta.get("name") or pid)
         label = title if pid.startswith(("P", "SUR")) else pid
         _pages[pid] = (f.src_uri, label, title)
+        year = _year_of(title, meta.get("document_date"))
+        if year:
+            _years[pid] = year
     return files
+
+
+def _year_of(title, document_date):
+    """Год документа: начало названия («1709 …», «1872–1877 …», «1930-е …»), иначе document_date."""
+    m = YEAR_LEAD.match(title)
+    if m:
+        label = re.sub(r"\s+", "", m.group(1))
+    else:
+        d = str(document_date or "")
+        m = re.match(r"\d{4}(?:[–/]\d{2,4})?", d)
+        if not m:
+            return None
+        label = m.group(0)
+    first = re.search(r"\d{4}", label).group(0)
+    rest = re.findall(r"\d{2,4}", label)[1:]
+    last = rest[-1] if rest else first
+    if len(last) < 4:
+        last = first[: 4 - len(last)] + last
+    return label, int(first), int(last)
+
+
+def _sort_sources(lines):
+    """Раздел «## Источники»: год в начале строки, строки по годам (без года — в конце)."""
+    out, block = [], []
+
+    def flush():
+        dated, undated = [], []
+        for line in block:
+            ids = [i for i in ID_ANY.findall(line) if i in _pages]
+            years = [_years[i] for i in ids if i in _years]
+            item = SOURCE_ITEM.match(line)
+            if item and item.group(1) in _pages and not item.group(1).startswith(("P", "PLC", "SUR")):
+                title = _pages[item.group(1)][2]
+                if item.group(1) in _years:
+                    title = YEAR_LEAD.sub("", title, count=1)
+                line = f"{line.rstrip()} — {title}"
+            if not years:
+                undated.append(line)
+                continue
+            lo, hi = min(y[1] for y in years), max(y[2] for y in years)
+            labels = {y[0] for y in years}
+            label = labels.pop() if len(labels) == 1 else (str(lo) if lo == hi else f"{lo}–{hi}")
+            dated.append((lo, hi, f"- {label} — {line[2:]}"))
+        dated.sort(key=lambda t: (t[0], t[1]))  # sort устойчивый: при равных годах — порядок автора
+        out.extend(t[2] for t in dated)
+        out.extend(undated)
+        block.clear()
+
+    in_code, in_sources = False, False
+    for line in lines:
+        if FENCE.match(line.lstrip()):
+            in_code = not in_code
+        if not in_code and line.startswith("## "):
+            in_sources = line[3:].strip() == "Источники"
+        if in_sources and not in_code and line.startswith("- "):
+            block.append(line)
+            continue
+        if block:
+            flush()
+        out.append(line)
+    if block:
+        flush()
+    return out
 
 
 def _rel(page, pid):
@@ -81,15 +154,13 @@ def on_page_markdown(markdown, page, config, files):
         rel = _rel(page, m.group(1))
         return m.group(0) if rel is None else f"]({rel})"
 
-    out, in_code, in_sources = [], False, False
-    for line in markdown.split("\n"):
+    lines = markdown.split("\n")
+    if not page.file.src_uri.startswith("sources/"):
+        lines = _sort_sources(lines)
+    out, in_code = [], False
+    for line in lines:
         if FENCE.match(line.lstrip()):
             in_code = not in_code
-        if line.startswith("## "):
-            in_sources = line[3:].strip() == "Источники"
-        item = SOURCE_ITEM.match(line) if in_sources and not in_code else None
-        if item and item.group(1) in _pages and not item.group(1).startswith(("P", "PLC", "SUR")):
-            line = f"{line.rstrip()} — {_pages[item.group(1)][2]}"
         if not in_code:
             line = ADJACENT.sub(r"\1 ", line)
             line = TARGET.sub(target, BARE.sub(bare, line))
