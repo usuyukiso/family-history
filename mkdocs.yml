@@ -115,6 +115,7 @@ nav:
       - Харламенко: surnames/SUR1007-kharlamenko.md
   - Персоны:
       - people/index.md
+      - Артемий Федоров: people/P1122-artemiy-fedorov.md
       - 1629 Федот Артемьев: people/P1111-fedot-artemev.md
       - Меркулей Павлов: people/P1120-merkuley-pavlov.md
       - 1645 Михайла Семенов: people/P1061-mikhayla-semenov.md
@@ -331,6 +332,11 @@ nav:
           - sources/archives/A1146-gapo-39-1-1590-ispoved-1754-makovitsy.md
           - sources/archives/A1162-gapo-39-1-1590-ispoved-1754-popova-gora.md
           - sources/archives/A1189-gapo-39-1-1590-ispoved-1754-pechokhnova.md
+          - sources/archives/A1317-gapo-39-1-1590-ispoved-1754-krasikhina.md
+          - sources/archives/A1318-gapo-39-1-1590-ispoved-1754-zueva.md
+          - sources/archives/A1320-gapo-39-1-1590-ispoved-1754-zakharino.md
+          - sources/archives/A1321-gapo-39-1-1590-ispoved-1754-koltyrevo.md
+          - sources/archives/A1319-gapo-39-1-1590-1754-delo.md
           - sources/archives/A1063-voronich-1756-brak-14-afanasev-nikiforova.md
           - sources/archives/A1064-voronich-1759-rozhdenie-isaak-gorelik.md
           - sources/archives/A1261-rgvia-14-1-1702-1761-novaya-vodolaga.md
