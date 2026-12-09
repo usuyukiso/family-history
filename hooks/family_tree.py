@@ -370,13 +370,13 @@ def on_nav(nav, config, files):
 
 
 TREE_NAV = re.compile(
-    r'(class="md-nav__link[^"]*"[^>]*>\s*<span class="md-ellipsis">\s*Родословное древо\s*</span>)'
+    r'(class="md-nav__link[^"]*"[^>]*>\s*<span class="md-ellipsis">\s*Родословие\s*</span>)'
 )
 
 
 def on_post_page(output, page, config):
     """Место под подписью человека в левом меню (мелкая строка внутри ссылки);
-    иконка дерева справа у пункта «Родословное древо» (рисует extra.css)."""
+    иконка дерева справа у пункта «Родословие» (рисует extra.css)."""
     output = TREE_NAV.sub(r'\1<span class="nav-tree-icon" aria-hidden="true"></span>', output)
     for label, place in _menu_places.items():
         pat = re.compile(

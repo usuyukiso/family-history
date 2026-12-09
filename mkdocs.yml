@@ -88,6 +88,7 @@ not_in_nav: |
   /people/P1004-pavel-p.md
   /people/P1026-konon.md
   /people/P1079-yakov-ivanov-zakrevskiy.md
+  /people/P1123-mark-pavlov.md
   /puzzles/sychevy-v-shevelevke.md
 
 validation:
@@ -98,7 +99,7 @@ validation:
 
 nav:
   - Главная: index.md
-  - Родословное древо: tree.md
+  - Родословие: tree.md
   - Фамилии:
       - surnames/index.md
       - Березовский: surnames/SUR1006-berezovskiy.md
@@ -351,6 +352,7 @@ nav:
           - sources/archives/A1185-rgada-350-2-523-1763-porukhova.md
           - sources/archives/A1186-rgada-350-2-523-1763-popova-gora.md
           - sources/archives/A1187-rgada-350-2-523-1763-vanyutino.md
+          - sources/archives/A1322-ladino-1764-1770-gorkukhino.md
           - sources/archives/A1148-voronich-1766-rozhdenie-14-tikhon.md
           - sources/archives/A1149-voronich-1767-smert-15-ekaterina-prokofeva.md
           - sources/archives/A1150-voronich-1767-rozhdenie-63-anna.md
@@ -679,7 +681,7 @@ extra:
   top_menu:
     - title: Главная
       url: ""
-    - title: Родословное древо
+    - title: Родословие
       url: tree/
     - title: Персоны
       url: people/
