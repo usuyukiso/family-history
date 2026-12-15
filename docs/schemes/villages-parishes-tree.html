@@ -14,17 +14,17 @@
    Данные — в массивах ROWS и MOVES ниже, по страницам мест, персон и источников сайта. */
 :root{
   --bg:#f6f7f4; --fg:#22261f; --muted:#69705f; --line:#9aa290; --grid:#e1e4dc; --card:#ffffff; --btn:#e8eae3;
-  --p-georg:#2a78d6; --p-pol:#eb6834; --p-rozh:#1baf7a; --p-pyat:#eda100; --p-vved:#e87ba4; --p-voskr:#008300; --p-unk:#b9beb0;
+  --p-georg:#2a78d6; --p-pol:#eb6834; --p-rozh:#1baf7a; --p-pyat:#eda100; --p-vved:#e87ba4; --p-voskr:#008300; --p-ladino:#8a5cd0; --p-unk:#b9beb0;
   --display:"PT Serif",Georgia,serif; --body:"PT Sans","Helvetica Neue",Arial,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#1b1d19; --fg:#e7e9e2; --muted:#a3aa98; --line:#5f6656; --grid:#2c3029; --card:#272a24; --btn:#2f332b;
-  --p-georg:#3987e5; --p-pol:#d95926; --p-rozh:#199e70; --p-pyat:#c98500; --p-vved:#d55181; --p-voskr:#008300; --p-unk:#5f6656;
+  --p-georg:#3987e5; --p-pol:#d95926; --p-rozh:#199e70; --p-pyat:#c98500; --p-vved:#d55181; --p-voskr:#008300; --p-ladino:#a07ae6; --p-unk:#5f6656;
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#1b1d19; --fg:#e7e9e2; --muted:#a3aa98; --line:#5f6656; --grid:#2c3029; --card:#272a24; --btn:#2f332b;
-  --p-georg:#3987e5; --p-pol:#d95926; --p-rozh:#199e70; --p-pyat:#c98500; --p-vved:#d55181; --p-voskr:#008300; --p-unk:#5f6656;
+  --p-georg:#3987e5; --p-pol:#d95926; --p-rozh:#199e70; --p-pyat:#c98500; --p-vved:#d55181; --p-voskr:#008300; --p-ladino:#a07ae6; --p-unk:#5f6656;
   color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -158,6 +158,7 @@ const PARISH={
   pyat:"Пятницкая церковь Святогорского монастыря",
   vved:"Введенская церковь Утрецкого погоста",
   voskr:"Воскресенская церковь Теребенского погоста",
+  ladino:"Воскресенская церковь села Воскресенского (Ладино)",
   unk:"приход в документах не указан"
 };
 const P={
@@ -252,6 +253,7 @@ const S={
   A1157:["archives/A1157-terebeni-1784-rozhdenie-7-darya","1784 — рождение Дарьи, дочери Ивана Петрова, Воскресенская церковь"],
   A1158:["archives/A1158-gapo-39-1-2677-ispoved-1804-zubovo","1804 — исповедная роспись, д. Зубово"],
   A1159:["archives/A1159-gapo-58-1-1029-reviziya-1782-zubovo","1782 — IV ревизия, д. Зубово"],
+  A1322:["archives/A1322-ladino-1764-1782-gorkukhino","1764–1782 — метрические книги Воскресенской церкви села Воскресенского (Ладино), сельцо Горькухино"],
   A1160:["archives/A1160-rgada-350-2-755-1745-popova-gora","1745 — II ревизия, д. Попова Гора"],
   A1161:["archives/A1161-voronich-1751-brak-53-elisey-filippov","1751 — брак Елисея Филиппова и Федосьи Егоровой, Георгиевская церковь"],
   A1162:["archives/A1162-gapo-39-1-1590-ispoved-1754-popova-gora","1754 — исповедная роспись Георгиевской церкви, д. Попова Гора"],
@@ -323,7 +325,9 @@ const ROWS=[
   segs:[[1645,1711,"voskr","e","Михайла Семенов, 66 лет в 1711 г.; годы до переписи — по возрасту."],
         [1711,1782,"voskr","d","Помещичья деревня Теребенской губы (Карповские, затем Бороздина). В переписи 1711 г. — в Теребенской губе с погостом Воскресенской церкви; в 1784 г. дети из Мышина крещены в Воскресенской церкви."]]},
  {id:"gark",name:"Гаркухино (сельцо)",plc:"PLC1027-garkukhino",people:["P1053"],src:["A1159"],
-  segs:[[1723,1742,"unk","e","Авдотья Маркова, ок. 1723 г. р. (по возрасту)."]]},
+  docs:[[1767,"A1322","m"],[1782,"A1159"]],
+  segs:[[1723,1742,"unk","e","Авдотья Маркова, ок. 1723 г. р. (по возрасту)."],
+        [1764,1770,"ladino","d","Приход — Воскресенская церковь села Воскресенского (Ладино): 22 записи о жителях сельца в метрических книгах 1764–1770 гг. Помещица — вдова Авдотья Михайлова дочь Лихарева."]]},
  {id:"zub",name:"Зубово",plc:"PLC1008-zubovo",people:["P1054","P1052","P1053","P1050","P1048","P1049","P1029"],
   docs:[[1709,"A1290","a"],[1745,"A1176"],[1782,"A1159"],[1784,"A1157","m"],[1804,"A1158"]],
   segs:[[1745,1763,"voskr","e","Деревня заселена незадолго до 1745 г. выходцами из Мышкина; семьи Семена Гаврилова в 1745 г. здесь ещё нет — появилась между 1745 и 1763 гг."],
@@ -570,7 +574,7 @@ ROWS.forEach(r=>{
 
 // Легенда приходов — в порядке появления на схеме.
 const lg=document.getElementById("legend");
-["georg","pol","rozh","pyat","vved","voskr","unk"].forEach(k=>{
+["georg","pol","rozh","pyat","vved","voskr","ladino","unk"].forEach(k=>{
   const li=document.createElement("li");
   li.innerHTML=`<i style="background:var(--p-${k})"></i>${esc(PARISH[k])}`;lg.appendChild(li);
 });
