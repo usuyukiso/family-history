@@ -1977,6 +1977,19 @@
     radial-gradient(ellipse at 20% 15%, rgba(150, 120, 60, .12), transparent 60%);
 }
 
+/* Невидимый якорь «¶» в конце заголовка не занимает места: иначе в заголовке
+   во всю ширину он уходит на новую строку и под заголовком видна пустая строка (P1029). */
+[dir] .md-typeset :is(h1, h2, h3, h4, h5, h6) > .headerlink {
+  width: 0;
+  margin-left: 0;
+  text-indent: .3em;
+  white-space: nowrap;
+}
+/* На узком экране «¶» не должен давать горизонтальную прокрутку. */
+@media screen and (max-width: 76.2344em) {
+  .md-typeset :is(h1, h2, h3, h4, h5, h6) { overflow-x: clip; }
+}
+
 /* Статус проверки страницы (hooks/verification_status.py): плашка под заголовком. */
 .md-typeset .vstatus {
   display: flex;
