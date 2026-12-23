@@ -28,11 +28,12 @@
 
 Имя и годы жизни берутся из заголовка страницы: «# Иван Давыдов (ок. 1815 – 1901)».
 Под именем — где жил человек, из поля `village` («д. Горелик → Захарино»);
-в древе это вторая строка, в левом меню — мелкая строка под подписью.
+в древе это вторая строка, в левом меню — мелкая строка под подписью (и у ссылок «↗» / «💍»).
 
 Тот же порядок хук строит в левом меню, в разделе «Персоны» (см. on_nav): имя
 открывает страницу, стрелка рядом раскрывает супругов и детей. В меню каждая
-страница стоит один раз — под первым родителем из её `parents` (обычно отец);
+страница стоит один раз — под первым родителем из её `parents` (обычно отец), а если
+он сам стоит в меню рядом с супругом — под этим супругом;
 в другой ветви (у матери) и у супруга из другой семьи она дана ссылкой «↗» / «💍».
 Подписи берутся из `nav` в mkdocs.yml; для страницы, которой там нет, —
 «год имя».
@@ -296,6 +297,14 @@ def _homes():
                 None,
             )
         homes[pid] = (target, target is not None)
+    # Первый родитель сам стоит «💍» рядом с супругом — общих детей _menu_item
+    # показывает под этим супругом, там и место ребёнка.
+    for pid, (home, is_spouse) in list(homes.items()):
+        if home is None or is_spouse:
+            continue
+        host, beside = homes[home]
+        if beside and host in _people[pid]["parents"]:
+            homes[pid] = (host, False)
     return homes
 
 
@@ -307,7 +316,7 @@ def _label(pid, titles):
     return f"{year} {p['name']}" if year is not None else p["name"]
 
 
-_menu_places = {}  # подпись страницы в меню -> место (поле `village`)
+_menu_places = {}  # адрес страницы человека -> место (поле `village`)
 
 
 def _url(pid):
@@ -317,8 +326,6 @@ def _url(pid):
 def _menu_item(pid, homes, titles, label, seen, host=None):
     page = _people[pid]["file"].page
     page.title = label
-    if _people[pid]["village"]:
-        _menu_places[label] = _people[pid]["village"]
     kids = []
     # У супруга, стоящего рядом с мужем/женой (host), не повторяем host и общих детей.
     for s in _sorted(_people[pid]["spouses"] - {host}):
@@ -348,6 +355,7 @@ def on_nav(nav, config, files):
     if section is None or not _people:
         return nav
     _menu_places.clear()
+    _menu_places.update({_url(pid): p["village"] for pid, p in _people.items() if p["village"]})
     titles = {pid: p["file"].page.title for pid, p in _people.items() if p["file"].page}
     homes = _homes()
     roots = _root_order(
@@ -372,17 +380,25 @@ def on_nav(nav, config, files):
 TREE_NAV = re.compile(
     r'(class="md-nav__link[^"]*"[^>]*>\s*<span class="md-ellipsis">\s*Родословие\s*</span>)'
 )
+# Пункт меню: ссылка на страницу или подпись открытой страницы.
+MENU_ITEM = re.compile(
+    r'(?P<head><(?:a href="(?P<href>[^"]*)"|label) class="md-nav__link[^"]*"[^>]*>\s*'
+    r'<span class="md-ellipsis">[^<]*?)(?P<tail>\s*</span>)'
+)
 
 
 def on_post_page(output, page, config):
     """Место под подписью человека в левом меню (мелкая строка внутри ссылки);
     иконка дерева справа у пункта «Родословие» (рисует extra.css)."""
     output = TREE_NAV.sub(r'\1<span class="nav-tree-icon" aria-hidden="true"></span>', output)
-    for label, place in _menu_places.items():
-        pat = re.compile(
-            r'(class="md-nav__link[^"]*"[^>]*>\s*<span class="md-ellipsis">\s*' + re.escape(html.escape(label, quote=False)) + r")(\s*</span>)"
-        )
-        tag = f'<small class="nav-place">{html.escape(place)}</small>'
-        output = pat.sub(lambda m: m.group(1) + tag + m.group(2), output)
-    return output
+    places = {get_relative_url(url, page.url): place for url, place in _menu_places.items()}
+
+    def add_place(m):
+        # У подписи без href (<label> открытой страницы на телефоне) место — своё.
+        place = places.get(m["href"]) if m["href"] else _menu_places.get(page.url)
+        if not place:
+            return m[0]
+        return f'{m["head"]}<small class="nav-place">{html.escape(place)}</small>{m["tail"]}'
+
+    return MENU_ITEM.sub(add_place, output)
 
