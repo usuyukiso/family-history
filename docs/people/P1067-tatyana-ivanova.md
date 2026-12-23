@@ -17,7 +17,7 @@ children_no_page:
   - {name: "Исак", years: "ок. 1735", sex: m}
   - {name: "Параскева", years: "ок. 1739", sex: f}
 places: [PLC1015, PLC1012]
-village: "д. Горелик → Красихино"
+village: "д. Горелик, Красихино"
 sources: [A1048, A1049]
 ---
 

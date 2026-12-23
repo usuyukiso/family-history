@@ -184,7 +184,7 @@ def on_files(files, config):
 def _village(meta):
     """Одна деревня для карточки: первая известная в `village` («? → д. Мышино → Зубово» —
     «д. Мышино»), т. е. место рождения, а если оно неизвестно — первое место жизни."""
-    for part in str(meta.get("village") or "").split("→"):
+    for part in re.split("[→,]", str(meta.get("village") or "")):
         part = part.strip()
         if part and part != "?":
             return part

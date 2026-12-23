@@ -17,7 +17,7 @@ children_no_page:
   - {name: "Исак", years: "ок. 1735", sex: m}
   - {name: "Параскева", years: "ок. 1739", sex: f}
 places: [PLC1015, PLC1012]
-village: "д. Горелик → Красихино"
+village: "д. Горелик, Красихино"
 tree_branch: "Псковская ветка"
 sources: [A1292, A1275, A1180, A1048, A1049, A1063, A1064, A1193, A1051, A1052, A1053, A1055, A1068]
 ---
